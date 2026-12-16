@@ -30,6 +30,7 @@ Fill all blank values in `.env`. For SSO, register an OIDC client with redirect 
 - Working directory: `/opt/zw-transfer/`.
 - `docker-compose.yml` is the source of truth: it renders the Pingvin YAML config that Pingvin reads via `CONFIG_FILE` (env vars alone are not enough).
 - `.env` carries deployment-specific values (hostname, SMTP, OIDC). To override another default, find its `${VAR:-default}` in `docker-compose.yml` and add `VAR=...` to `.env`. Do not hand-edit `docker-compose.yml`; the installer refreshes it on update.
+- Shares expire after at most 3 months (`SHARE_MAX_EXPIRATION`), so "never expires" is not offered. Existing shares keep their expiry.
 - Persistent state: `zw-transfer-pingvin-data`, `zw-transfer-caddy-data`, `zw-transfer-caddy-config`.
 - Caddy terminates TLS (Let's Encrypt) on 80/443 and proxies to Pingvin on `127.0.0.1:3000`.
 - Backend language is Dutch (`general.defaultLanguage`). `patches/email.service.js` (bind-mounted) adds a `{descBlock}` placeholder for the share-recipient e-mail and renders no-expiry shares as `nooit`. It is generated from `patches/email.service.patch` by `scripts/regenerate-email-patch.sh` and refreshed by CI on image bumps.

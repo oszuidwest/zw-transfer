@@ -43,6 +43,7 @@ COMPOSE_ENV_VARS=(
   SHARE_ALLOW_UNAUTHENTICATED_SHARES
   SHARE_ENABLE_USER_RECIPIENTS
   SHARE_MAX_SIZE
+  SHARE_MAX_EXPIRATION
   EMAIL_ENABLE_SHARE_RECIPIENTS
   EMAIL_ENABLE_SHARE_DOWNLOAD_NOTIFICATIONS
   EMAIL_SHARE_RECIPIENTS_REPLY_TO_CREATOR
@@ -195,6 +196,7 @@ string_paths = [
   %w[share enableShareDownloadNotifications],
   %w[share enableUserRecipients],
   %w[share maxSize],
+  %w[share maxExpiration],
   %w[email shareRecipientsReplyToCreator],
   %w[email shareRecipientsSubject],
   %w[email shareDownloadNotificationSubject],
@@ -249,6 +251,12 @@ upload_progress_style = fetch_path(config, scenario, "appearance", "uploadProgre
 valid_upload_progress_styles = %w[circle circle-percentage percentage-time]
 unless valid_upload_progress_styles.include?(upload_progress_style)
   fail!(scenario, "appearance.uploadProgressStyle must be one of #{valid_upload_progress_styles.join(", ")}, got #{upload_progress_style.inspect}")
+end
+
+max_expiration = fetch_path(config, scenario, "share", "maxExpiration")
+# Pingvin splits this on one space; "0 days" means no limit.
+unless max_expiration.match?(/\A\d+ (minutes|hours|days|weeks|months|years)\z/)
+  fail!(scenario, "share.maxExpiration must look like \"3 months\", got #{max_expiration.inspect}")
 end
 
 feature_boolean_paths = [

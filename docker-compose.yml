@@ -87,6 +87,7 @@ configs:
         enableShareDownloadNotifications: "${EMAIL_ENABLE_SHARE_DOWNLOAD_NOTIFICATIONS:-true}"
         enableUserRecipients: "${SHARE_ENABLE_USER_RECIPIENTS:-true}"
         maxSize: "${SHARE_MAX_SIZE:-1000000000000}"
+        maxExpiration: "${SHARE_MAX_EXPIRATION:-3 months}"
 
       email:
         shareRecipientsReplyToCreator: "${EMAIL_SHARE_RECIPIENTS_REPLY_TO_CREATOR:-true}"
